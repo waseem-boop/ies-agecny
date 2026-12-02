@@ -1,13 +1,14 @@
 "use client";
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import LandingLink from "@/components/ui/LandingLink";
 import { siteConfig } from "@/data/siteConfig";
+import { landingHref, landingOnly } from "@/lib/landing-navigation";
 export default function Footer() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const content = siteConfig.sections.footer;
   return (
-    <section className="rt-footer-v1 rt-position-relative" ref={sectionRef}>
+    <section id="contact" className="rt-footer-v1 rt-position-relative" ref={sectionRef}>
       <div className="rt-footer-v1-wrapper rt-margin-auto">
         <div className="w-layout-blockcontainer rt-container-v1 w-container">
           <div className="rt-footer-v1-wrap">
@@ -40,8 +41,8 @@ export default function Footer() {
                   data-value-blur=""
                   className="w-layout-vflex rt-text-top-gap-v1"
                 >
-                  <Link
-                    href={content.scheduleAConsultationScheduleAConsuHref}
+                  <LandingLink
+                    href={landingOnly ? `mailto:${siteConfig.contact.email}` : content.scheduleAConsultationScheduleAConsuHref}
                     {...{ button: "hover-wrap" }}
                     className="rt-button-v1 rt-overflow-hidden rt-position-relative w-inline-block"
                   >
@@ -62,7 +63,7 @@ export default function Footer() {
                     <div className="rt-button-v1-border w-variant-0f5e59b7-26cf-d805-02af-2ec1e2f659d1">
                       <div className="rt-button-v1-border-overlay w-variant-0f5e59b7-26cf-d805-02af-2ec1e2f659d1"></div>
                     </div>
-                  </Link>
+                  </LandingLink>
                 </div>
               </div>
               <div className="rt-grid-wrap-4">
@@ -71,14 +72,14 @@ export default function Footer() {
                     <div className="w-layout-vflex rt-footer-link-block-wrap">
                       <a
                         data-value-blur=""
-                        href={content.homeHref}
+                        href={landingHref(content.homeHref)}
                         className="rt-footer-link-block w-inline-block"
                       >
                         <div className="rt-footer-link">{content.home}</div>
                         <div className="rt-footer-link-border"></div>
                       </a>
                       {content.links.map((item, index) => (
-                        <Link
+                        <LandingLink
                           data-value-blur=""
                           href={item.href}
                           className="rt-footer-link-block w-inline-block"
@@ -88,7 +89,7 @@ export default function Footer() {
                             {item.label}
                           </div>
                           <div className="rt-footer-link-border"></div>
-                        </Link>
+                        </LandingLink>
                       ))}
                     </div>
                   </div>
@@ -161,7 +162,7 @@ export default function Footer() {
                   className="w-layout-hflex rt-footer-v1-links-social-icon-wrap rt-footer-v1-utility-link-wrap"
                 >
                   <a
-                    href={content.licenseHref}
+                    href={landingHref(content.licenseHref)}
                     className="rt-footer-link rt-text-white"
                   >
                     {content.license}
@@ -175,12 +176,12 @@ export default function Footer() {
                       sizes="4px"
                     />
                   </div>
-                  <Link
+                  <LandingLink
                     href={content.passwordProtectedHref}
                     className="rt-footer-link"
                   >
                     {content.passwordProtected}
-                  </Link>
+                  </LandingLink>
                   <div className="rt-no-shrink rt-inline-flex">
                     <Image
                       alt={content.Alt}
@@ -190,12 +191,12 @@ export default function Footer() {
                       sizes="4px"
                     />
                   </div>
-                  <Link
+                  <LandingLink
                     href={content.value404Href}
                     className="rt-footer-link rt-text-white"
                   >
                     {content.value404}
-                  </Link>
+                  </LandingLink>
                 </div>
               </div>
             </div>
@@ -220,7 +221,7 @@ export default function Footer() {
       </div>
       <a
         aria-label={content.scrollToTopButtonAriaLabel}
-        href={content.homeHref}
+        href={landingHref(content.homeHref)}
         className="rt-back-to-top w-inline-block"
       >
         <div className="rt-inline-flex w-embed">

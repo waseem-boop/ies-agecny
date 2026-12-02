@@ -11,7 +11,7 @@ export default function BrandLogo({ symbolOnly = false }: { symbolOnly?: boolean
         height={48}
         sizes={symbolOnly ? "160px" : "40px"}
         className="veyra-brand__mark"
-        priority={!symbolOnly}
+        preload={!symbolOnly}
       />
       {!symbolOnly && <span className="veyra-brand__wordmark">{siteConfig.name}</span>}
     </span>

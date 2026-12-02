@@ -1,7 +1,8 @@
 "use client";
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import LandingLink from "@/components/ui/LandingLink";
+import { landingHref } from "@/lib/landing-navigation";
 import { siteConfig } from "@/data/siteConfig";
 import BrandLogo from "./BrandLogo";
 export default function Navbar() {
@@ -11,15 +12,15 @@ export default function Navbar() {
     <section className="rt-nav-v1" ref={sectionRef}>
       <div className="w-layout-blockcontainer rt-container-v2 w-container">
         <div className="w-layout-hflex rt-nav-wrap">
-          <Link
+          <LandingLink
             href={content.Href}
             className="rt-brand w-inline-block w--current"
           >
             <BrandLogo />
-          </Link>
+          </LandingLink>
           <div className="w-layout-hflex rt-nav-right rt-grid-wrap-3">
             <div className="rt-nav-button rt-tab-display-none">
-              <Link
+              <LandingLink
                 href={content.letSTalkletSTalkHref}
                 {...{ button: "hover-wrap" }}
                 className="rt-button-v1 rt-overflow-hidden rt-position-relative w-inline-block"
@@ -41,7 +42,7 @@ export default function Navbar() {
                 <div className="rt-button-v1-border">
                   <div className="rt-button-v1-border-overlay"></div>
                 </div>
-              </Link>
+              </LandingLink>
             </div>
             <div className="w-layout-vflex rt-nav-hamburger-wrap">
               <div className="rt-nav-hamburger-line-v1"></div>
@@ -55,34 +56,34 @@ export default function Navbar() {
           <div className="w-layout-hflex rt-nav-menu-left-line-wrap">
             <div className="w-layout-vflex rt-nav-menu-list-wrap">
               <div className="rt-overflow-hidden">
-                <Link
+                <LandingLink
                   href={content.Href}
                   className="rt-nav-link w-inline-block w--current"
                 >
                   <div className="rt-text-style-h2 rt-text-color-inherit">
                     {content.home}
                   </div>
-                </Link>
+                </LandingLink>
               </div>
               <div className="rt-overflow-hidden">
-                <Link
+                <LandingLink
                   href={content.aboutHref}
                   className="rt-nav-link w-inline-block"
                 >
                   <div className="rt-text-style-h2 rt-text-color-inherit">
                     {content.about}
                   </div>
-                </Link>
+                </LandingLink>
               </div>
               <div className="rt-overflow-hidden">
-                <Link
+                <LandingLink
                   href={content.servicesHref}
                   className="rt-nav-link w-inline-block"
                 >
                   <div className="rt-text-style-h2 rt-text-color-inherit">
                     {content.services}
                   </div>
-                </Link>
+                </LandingLink>
               </div>
               <div className="w-layout-hflex rt-nav-menu-list">
                 <div className="w-layout-hflex rt-nav-menu-link-wrap">
@@ -109,26 +110,26 @@ export default function Navbar() {
                   </div>
                 </div>
                 <div className="w-layout-vflex rt-nav-submenu-wrap">
-                  <Link href={content.journalHref} className="rt-nav-link-text">
+                  <LandingLink href={content.journalHref} className="rt-nav-link-text">
                     {content.journal2}
-                  </Link>
-                  <Link
+                  </LandingLink>
+                  <LandingLink
                     href={content.journalDetailsHref}
                     className="rt-nav-link-text"
                   >
                     {content.journalDetails}
-                  </Link>
+                  </LandingLink>
                 </div>
               </div>
               <div className="rt-overflow-hidden">
-                <Link
+                <LandingLink
                   href={content.letSTalkletSTalkHref}
                   className="rt-nav-link w-inline-block"
                 >
                   <div className="rt-text-style-h2 rt-text-color-inherit">
                     {content.contact}
                   </div>
-                </Link>
+                </LandingLink>
               </div>
               <div className="w-layout-hflex rt-nav-menu-list">
                 <div className="w-layout-hflex rt-nav-menu-link-wrap">
@@ -155,41 +156,42 @@ export default function Navbar() {
                   </div>
                 </div>
                 <div className="w-layout-vflex rt-nav-submenu-wrap">
-                  <Link
+                  <LandingLink
                     href={content.portfolioOneHref}
                     className="rt-nav-link-text"
                   >
                     {content.portfolioOne}
-                  </Link>
+                  </LandingLink>
                   <a
-                    href={content.portfolioTwoHref}
+                    href={landingHref(content.portfolioTwoHref, "about")}
                     className="rt-nav-link-text"
                   >
                     {content.portfolioTwo}
                   </a>
                   <a
-                    href={content.portfolioThreeHref}
+                    href={landingHref(content.portfolioThreeHref)}
                     className="rt-nav-link-text"
                   >
                     {content.portfolioThree}
                   </a>
-                  <Link
+                  <LandingLink
                     href={content.portfolioDetailsHref}
                     className="rt-nav-link-text"
                   >
                     {content.portfolioDetails}
-                  </Link>
+                  </LandingLink>
                 </div>
               </div>
             </div>
           </div>
           <div className="w-layout-hflex rt-nav-menu-left-bottom-wrap">
-            <a
+            <LandingLink
               href={content.licenseHref}
+              section="about"
               className="rt-text-style-h6 rt-highilight-text rt-nav-link"
             >
               {content.license}
-            </a>
+            </LandingLink>
             <div className="rt-no-shrink rt-inline-flex">
               <div className="rt-inline-flex w-embed">
                 <svg
@@ -204,12 +206,12 @@ export default function Navbar() {
                 </svg>
               </div>
             </div>
-            <Link
+            <LandingLink
               href={content.value404Href}
               className="rt-text-style-h6 rt-highilight-text rt-nav-link"
             >
               {content.value404}
-            </Link>
+            </LandingLink>
             <div className="rt-no-shrink rt-inline-flex">
               <div className="rt-inline-flex w-embed">
                 <svg
@@ -224,12 +226,12 @@ export default function Navbar() {
                 </svg>
               </div>
             </div>
-            <a
+            <LandingLink
               href={content.styleGuideHref}
               className="rt-text-style-h6 rt-highilight-text rt-nav-link"
             >
               {content.styleGuide}
-            </a>
+            </LandingLink>
           </div>
         </div>
         <div className="w-layout-vflex rt-nav-menu-curtain rt-nav-menu-curtain-v2">

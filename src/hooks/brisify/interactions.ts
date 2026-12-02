@@ -54,47 +54,6 @@ export function mountBrisifyInteractions(root: HTMLElement) {
     ctx.add(() => {
       gsap.set(q(".rt-main-page-wrap"), { opacity: 1, visibility: "visible" });
       if (!reduced) {
-        if (q('[hero-one="title-apearance"]').length) {
-          gsap
-            .timeline()
-            .from(
-              q('[hero-text="top"]'),
-              { y: 40, opacity: 0, filter: "blur(20px)", duration: 0.6 },
-              0,
-            )
-            .from(
-              q('[hero-text="highlighted"]'),
-              { scale: 0.7, opacity: 0, rotation: -8, duration: 0.6 },
-              0.1,
-            )
-            .from(
-              q('[hero-one="title-apearance"]'),
-              {
-                scale: 0.6,
-                opacity: 0,
-                transformOrigin: "center",
-                stagger: 0.06,
-                duration: 0.9,
-                ease: "expo.out",
-              },
-              0.5,
-            )
-            .from(
-              q('[hero-one="paragraph"]'),
-              { y: 25, opacity: 0, filter: "blur(10px)", duration: 0.5 },
-              1.32,
-            )
-            .from(
-              q('[hero-one="marque"]'),
-              { y: 40, opacity: 0, stagger: 0.05, duration: 0.6 },
-              1.52,
-            )
-            .from(
-              q(".rt-hero-video-wrap"),
-              { scale: 1.1, opacity: 0, duration: 1.2, ease: "expo.out" },
-              1.52,
-            );
-        }
         for (const prefix of ["hero-two", "inner-hero"]) {
           if (!q(`[${prefix}]`).length) continue;
           const highlighted =
@@ -385,17 +344,18 @@ export function mountBrisifyInteractions(root: HTMLElement) {
         opener.setAttribute("aria-controls", menu.id);
         opener.setAttribute("aria-expanded", "false");
         gsap.set(menu, { display: "none" });
+        const finishClose = () => {
+          gsap.set(menu, { display: "none" });
+          menu.inert = true;
+          menu.setAttribute("aria-hidden", "true");
+          document.body.style.overflow = previousOverflow;
+          lenis.start();
+          lastFocused?.focus({ preventScroll: true });
+        };
         const tl = gsap.timeline({
           paused: true,
           defaults: { ease: "expo.inOut" },
-          onReverseComplete: () => {
-            gsap.set(menu, { display: "none" });
-            menu.inert = true;
-            menu.setAttribute("aria-hidden", "true");
-            document.body.style.overflow = previousOverflow;
-            lenis.start();
-            lastFocused?.focus();
-          },
+          onReverseComplete: finishClose,
         });
         tl.set(menu, { display: "flex" })
           .fromTo(
@@ -436,7 +396,7 @@ export function mountBrisifyInteractions(root: HTMLElement) {
             },
             reduced ? 0 : 0.75,
           );
-        const show = (open: boolean) => {
+        const show = (open: boolean, immediate = false) => {
           opened = open;
           opener.setAttribute("aria-expanded", String(open));
           if (open) {
@@ -448,18 +408,20 @@ export function mountBrisifyInteractions(root: HTMLElement) {
             gsap.set(menu, { display: "flex" });
             tl.play();
             closer.focus();
-          } else if (reduced) {
-            tl.progress(0).pause();
-            gsap.set(menu, { display: "none" });
-            menu.inert = true;
-            menu.setAttribute("aria-hidden", "true");
-            document.body.style.overflow = previousOverflow;
-            lenis.start();
-            lastFocused?.focus();
+          } else if (reduced || immediate) {
+            tl.pause().progress(0, true);
+            finishClose();
           } else tl.reverse();
         };
         control(opener, "Open navigation", () => show(true));
         control(closer, "Close navigation", () => show(false));
+        on(menu, "click", (event) => {
+          const click = event as MouseEvent;
+          if (click.defaultPrevented || click.button !== 0 || click.ctrlKey ||
+              click.metaKey || click.shiftKey || click.altKey) return;
+          const anchor = (click.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+          if (anchor) show(false, true);
+        });
         on(document, "keydown", (event) => {
           const key = event as KeyboardEvent;
           if (!opened) return;
