@@ -1,0 +1,185 @@
+/* Veyra accents are scoped to their surface so mint remains readable. */
+.brisify-site {
+  --veyra-ink: #000000;
+  --veyra-mint: #262364;
+  --veyra-coral: #262364;
+  --ies-muted: #262364;
+  --ies-lavender: #b8b6e8;
+  --_colors---text-color--text-quaternary: #262364;
+}
+
+/* Match the IES logo palette in the home hero highlight. */
+.brisify-site .rt-hero-one .rt-stylish-font,
+.brisify-site .rt-hero-one .rt-highilight-text {
+  color: var(--ies-muted) !important;
+}
+
+.brisify-site .rt-hero-one .rt-client-v1-marque-train {
+  flex: none;
+  width: max-content;
+  justify-content: flex-start;
+  gap: clamp(1rem, 3vw, 3rem);
+}
+
+.brisify-site .rt-hero-v1-marque-wrap {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.brisify-site .rt-hero-one .rt-client-v1-marque-train > div {
+  width: clamp(110px, 15vw, 175px);
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.brisify-site .rt-hero-one .rt-client-v1-marque-train img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.veyra-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--veyra-ink);
+  flex: none;
+}
+
+.veyra-brand__mark {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.veyra-brand__wordmark {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-family--primary-font);
+  font-size: 23px;
+  line-height: 1.5;
+}
+
+.veyra-brand__wordmark > span {
+  font-family: var(--font-family--secondary-font);
+  font-size: 10px;
+  line-height: 1;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.veyra-brand--symbol {
+  background: var(--ies-lavender);
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+.veyra-brand--symbol .veyra-brand__mark {
+  width: 112px;
+  height: 112px;
+}
+
+.brisify-site .rt-footer-v1-wrapper,
+.brisify-site .rt-nav-menu-curtain-v2 {
+  --_colors---text-color--text-quaternary: var(--ies-lavender);
+}
+
+.brisify-site .rt-nav-menu-curtain-v2 .rt-highilight-text-v2 {
+  color: var(--ies-lavender);
+}
+
+.brisify-site .rt-nav-menu-curtain-v2 .rt-menu-close-button {
+  background-color: var(--ies-lavender);
+}
+
+.brisify-site .rt-nav-menu-curtain-v2 .rt-footer-v1-icon-wrap {
+  background-color: var(--ies-lavender);
+}
+
+.brisify-site .rt-nav-menu-curtain-v2 .rt-footer-icon {
+  filter: brightness(0) saturate(100%) invert(12%) sepia(32%) saturate(2292%) hue-rotate(216deg) brightness(90%) contrast(99%);
+}
+
+.brisify-site .rt-footer-link:hover {
+  color: var(--veyra-coral);
+}
+
+.brisify-site .rt-sub-text::selection,
+.brisify-site ::selection {
+  background: var(--veyra-mint);
+  color: var(--veyra-ink);
+}
+
+.brisify-site .rt-back-to-top:hover,
+.brisify-site .rt-team-v1-card-icon-wrap {
+  background-color: var(--veyra-coral);
+}
+
+.brisify-site .rt-footer-v1-wrapper .rt-sub-text {
+  color: var(--veyra-coral);
+}
+
+@media (max-width: 479px) {
+  .veyra-brand__wordmark { font-size: 20px; }
+  .veyra-brand__mark { width: 34px; height: 34px; }
+  .veyra-brand--symbol { width: 96px; height: 96px; }
+  .veyra-brand--symbol .veyra-brand__mark { width: 68px; height: 68px; }
+}
+
+@media (max-width: 991px) {
+  .brisify-site .rt-nav-menu-wrapper {
+    inset: 0;
+    height: 100vh;
+    height: 100dvh;
+    flex-direction: column;
+    justify-content: flex-start;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .brisify-site .rt-nav-menu-curtain {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .brisify-site .rt-nav-menu-curtain-v2 {
+    order: -1;
+    padding: 4rem 1rem 1.5rem;
+  }
+
+  .brisify-site .rt-nav-menu-curtain-v2 .rt-menu-close-button {
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: 0.75rem;
+    min-height: 2.75rem;
+  }
+
+  .brisify-site .rt-menu-logo-wrap {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .brisify-site .nav-highlight-text,
+  .brisify-site .rt-ooter-v1-large-text-wrap .rt-large-text-v2 {
+    font-size: clamp(1.75rem, 7.6vw, 4rem);
+    letter-spacing: -0.025em;
+    text-align: center;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .brisify-site .rt-ooter-v1-large-text-wrap > .rt-grid-wrap-7 {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .brisify-site .rt-ooter-v1-large-text-wrap .rt-footer-v1-bottom-text-wrap {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
