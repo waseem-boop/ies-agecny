@@ -13,7 +13,7 @@ export default function HomeHeroOne() {
     { src: content.client4Image, alt: content.client4Alt },
   ];
   return (
-    <section className="rt-hero-one rt-position-relative" ref={sectionRef}>
+    <section id="hero" className="rt-hero-one rt-position-relative" ref={sectionRef}>
       <div className="w-layout-blockcontainer rt-container-v1 w-container">
         <div className="w-layout-hflex rt-hero-one-content-wrap">
           <div className="w-layout-vflex rt-flex-center-center rt-overflow-hidden">
@@ -134,16 +134,16 @@ export default function HomeHeroOne() {
                 id="10051e1b-2928-172c-8081-4b43a3d139b4-video"
                 autoPlay={true}
                 loop={true}
-                style={{
-                  backgroundImage:
-                    'url("https://res.cloudinary.com/dj4rfocct/image/upload/v1792581739/wazemtech/veyra/72c895130388_217fc93902e0f1d017bb4cf654cc59b8_hero-1-video-poster-469240adbbfe.avif")',
-                }}
+                poster={siteConfig.sections.navbar.hero1VideoPosterImage.replace(
+                  "/image/upload/",
+                  "/image/upload/f_auto,q_auto,c_limit,w_960/",
+                )}
                 muted={true}
                 playsInline={true}
                 data-object-fit="cover"
               >
-                <source src={content.mp4Image} />
-                <source src={content.webmImage} />
+                <source src={content.webmImage} type="video/webm" />
+                <source src={content.mp4Image} type="video/mp4" />
               </DeferredVideo>
               <div aria-live="polite">
                 <button

@@ -6,7 +6,7 @@ export default function HomeServiceV1() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const content = siteConfig.sections.homeServiceV1;
   return (
-    <section className="rt-service-v1 rt-section-top-md" ref={sectionRef}>
+    <section id="services" className="rt-service-v1 rt-section-top-md" ref={sectionRef}>
       <div className="w-layout-blockcontainer rt-container-v1 w-container">
         <div className="rt-service-v1-main-wrapper rt-position-relative">
           <div className="rt-service-v1-sticky-wrap">

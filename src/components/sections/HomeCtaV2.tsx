@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import LandingLink from "@/components/ui/LandingLink";
 import { siteConfig } from "@/data/siteConfig";
 export default function HomeCtaV2() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ export default function HomeCtaV2() {
                   {content.description}
                 </p>
               </div>
-              <Link
+              <LandingLink
                 href={content.startYourProjectstartYourProjectHref}
                 {...{ button: "hover-wrap" }}
                 className="rt-button-v1 rt-overflow-hidden rt-position-relative w-inline-block"
@@ -61,7 +61,7 @@ export default function HomeCtaV2() {
                 <div className="rt-button-v1-border w-variant-0f5e59b7-26cf-d805-02af-2ec1e2f659d1">
                   <div className="rt-button-v1-border-overlay w-variant-0f5e59b7-26cf-d805-02af-2ec1e2f659d1"></div>
                 </div>
-              </Link>
+              </LandingLink>
             </div>
           </div>
         </div>

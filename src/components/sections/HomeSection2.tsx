@@ -2,13 +2,14 @@
 import DeferredVideo from "@/components/ui/DeferredVideo";
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import LandingLink from "@/components/ui/LandingLink";
+import { landingHref } from "@/lib/landing-navigation";
 import { siteConfig } from "@/data/siteConfig";
 export default function HomeSection2() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const content = siteConfig.sections.homeSection2;
   return (
-    <section className="rt-section-top-lg" ref={sectionRef}>
+    <section id="work" className="rt-section-top-lg" ref={sectionRef}>
       <div className="w-layout-blockcontainer rt-container-v1 w-container">
         <div className="w-layout-hflex rt-flex-top-space-between-v3">
           <div className="w-layout-vflex rt-grid-wrap-3">
@@ -101,7 +102,7 @@ export default function HomeSection2() {
               <div role="listitem" className="w-dyn-item">
                 <a
                   portfolio-two="card"
-                  href={content.value2025buildingBoldDigitalBrandIdentitHref}
+                  href={landingHref(content.value2025buildingBoldDigitalBrandIdentitHref)}
                   className="rt-portfolio-card-v2 rt-position-relative rt-radius-v2 rt-overflow-hidden w-inline-block"
                 >
                   <Image
@@ -139,7 +140,7 @@ export default function HomeSection2() {
               <div role="listitem" className="w-dyn-item">
                 <a
                   portfolio-two="card"
-                  href={content.value2025innovativeDesignLastingImpactHref}
+                  href={landingHref(content.value2025innovativeDesignLastingImpactHref)}
                   className="rt-portfolio-card-v2 rt-position-relative rt-radius-v2 rt-overflow-hidden w-inline-block"
                 >
                   <Image
@@ -175,7 +176,7 @@ export default function HomeSection2() {
           <div className="rt-full-width w-dyn-list">
             <div role="list" className="w-dyn-items">
               <div role="listitem" className="w-dyn-item">
-                <Link
+                <LandingLink
                   portfolio-two="card"
                   href={content.value2025creativeThinkingDeliveredDailyHref}
                   className="rt-portfolio-card-v2 rt-position-relative rt-radius-v2 rt-overflow-hidden w-inline-block"
@@ -206,7 +207,7 @@ export default function HomeSection2() {
                       </div>
                     </div>
                   </div>
-                </Link>
+                </LandingLink>
               </div>
             </div>
           </div>
@@ -215,7 +216,7 @@ export default function HomeSection2() {
           <div className="rt-grid-wrap-5 rt-margin-auto rt-text-center">
             <p>{content.description2}</p>
           </div>
-          <Link
+          <LandingLink
             {...{ "data-scroll": "pop-up" }}
             {...{ rotation: "loop" }}
             href={content.Href}
@@ -228,7 +229,7 @@ export default function HomeSection2() {
               height={175}
               sizes="179px"
             />
-          </Link>
+          </LandingLink>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 "use client";
 import { useRef } from "react";
-import Link from "next/link";
+import LandingLink from "@/components/ui/LandingLink";
 import { siteConfig } from "@/data/siteConfig";
 export default function HomeSection3() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -14,7 +14,7 @@ export default function HomeSection3() {
             <h2 data-value-blur="">{content.heading}</h2>
           </div>
           <div className="w-layout-hflex rt-grid-wrap-2 rt-flex-left rt-process-button">
-            <Link
+            <LandingLink
               href={content.exploreServicesexploreServicesHref}
               {...{ button: "hover-wrap" }}
               className="rt-button-v1 rt-overflow-hidden rt-position-relative w-inline-block"
@@ -36,7 +36,7 @@ export default function HomeSection3() {
               <div className="rt-button-v1-border">
                 <div className="rt-button-v1-border-overlay"></div>
               </div>
-            </Link>
+            </LandingLink>
           </div>
         </div>
       </div>

@@ -6,7 +6,7 @@ export default function HomeSection1() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const content = siteConfig.sections.homeSection1;
   return (
-    <section className="rt-section-top-sm" ref={sectionRef}>
+    <section id="about" className="rt-section-top-sm" ref={sectionRef}>
       <div className="w-layout-blockcontainer rt-container-v1 w-container">
         <div className="w-layout-vflex rt-grid-wrap-8 rt-margin-auto rt-text-center rt-flex-center-center">
           <div className="rt-sub-text">{content.eyebrow}</div>

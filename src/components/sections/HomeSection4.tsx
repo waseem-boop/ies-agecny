@@ -1,7 +1,7 @@
 "use client";
 import { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import LandingLink from "@/components/ui/LandingLink";
 import { siteConfig } from "@/data/siteConfig";
 export default function HomeSection4() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -156,7 +156,7 @@ export default function HomeSection4() {
                   <div className="rt-dark-text">{content.project}</div>
                 </div>
               </div>
-              <Link
+              <LandingLink
                 href={content.getAQuotegetAQuoteHref}
                 {...{ button: "hover-wrap" }}
                 className="rt-button-v1 rt-overflow-hidden rt-position-relative w-inline-block"
@@ -178,7 +178,7 @@ export default function HomeSection4() {
                 <div className="rt-button-v1-border">
                   <div className="rt-button-v1-border-overlay"></div>
                 </div>
-              </Link>
+              </LandingLink>
             </div>
           </div>
           <div
@@ -319,7 +319,7 @@ export default function HomeSection4() {
                   </div>
                 </div>
               </div>
-              <Link
+              <LandingLink
                 href={content.getAQuotegetAQuoteHref}
                 {...{ button: "hover-wrap" }}
                 className="rt-button-v1 rt-overflow-hidden rt-position-relative w-inline-block"
@@ -341,7 +341,7 @@ export default function HomeSection4() {
                 <div className="rt-button-v1-border w-variant-0f5e59b7-26cf-d805-02af-2ec1e2f659d1">
                   <div className="rt-button-v1-border-overlay w-variant-0f5e59b7-26cf-d805-02af-2ec1e2f659d1"></div>
                 </div>
-              </Link>
+              </LandingLink>
             </div>
           </div>
         </div>
