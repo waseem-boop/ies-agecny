@@ -1,0 +1,39 @@
+@font-face {
+  font-family: "Boldonse";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://res.cloudinary.com/dj4rfocct/raw/upload/v1792582017/wazemtech/veyra/dbf061b2c7-ZgNQjPxGPbbJUZemjC38-4c90df055c79.woff2) format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://res.cloudinary.com/dj4rfocct/raw/upload/v1792582017/wazemtech/veyra/c2bef016fb-gyBhhwUxId8gMGYQMKR3pzfaWI_RnOM4nQ-abb4c4e12e5a.woff2)
+    format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(https://res.cloudinary.com/dj4rfocct/raw/upload/v1792582017/wazemtech/veyra/011cb50bc7-gyBhhwUxId8gMGYQMKR3pzfaWI_RQuQ4nQ-6446a9eb78b9.woff2)
+    format("woff2");
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(https://res.cloudinary.com/dj4rfocct/raw/upload/v1792582017/wazemtech/veyra/e374eee52b-gyBhhwUxId8gMGYQMKR3pzfaWI_Re-Q4nQ-5fe951085cce.woff2)
+    format("woff2");
+}
+@font-face {
+  font-family: "Playwrite US Trad";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(https://res.cloudinary.com/dj4rfocct/raw/upload/v1792582017/wazemtech/veyra/ef48ccba10-fdNX9tyHsnVPjW9trmV7wQ0stdwRBYclCsCdzOb1-cd1E8tgjw-da2ee0751de9.woff2)
+    format("woff2");
+}
