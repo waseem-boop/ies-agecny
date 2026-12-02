@@ -40,6 +40,19 @@
   from { opacity: 0; scale: 0.75; }
 }
 
+.home-blog-grid {
+  grid-template-rows: none;
+  grid-auto-rows: 1fr;
+  align-items: stretch;
+}
+
+.home-blog-cover {
+  flex: none;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
 .brisify-site .rt-hero-one .rt-stylish-font,
 .brisify-site .rt-hero-one .rt-highilight-text {
   color: var(--ies-muted) !important;

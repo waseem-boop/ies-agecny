@@ -456,27 +456,29 @@ export const siteConfig = {
       "eyebrow": "From the IES blog",
       "heading": "The latest from ",
       "digital": "IES",
-      "heading2": "",
-      "description": "Guides and updates from the IES team on websites, AI tools and online security.",
-      "Alt": "",
-      "portfolioSmall002Image": "https://res.cloudinary.com/dj4rfocct/image/upload/v1792581781/wazemtech/veyra/000d8c1967-6a61b26df0b80654705df955_portfolio-small-002-b33918456e0b.avif",
-      "viewHref": "https://intellectualerasolutions.com/canada-ai-cyberattack-government-breach-nexcol/",
-      "view": "view",
-      "june242026": "December 1, 2026",
-      "blogPostAriaLabel": "blog-post",
-      "theFutureOfMinimalistDesign": "AI in a Canadian government cyberattack",
-      "portfolioSmall001Image": "https://res.cloudinary.com/dj4rfocct/image/upload/v1792581782/wazemtech/veyra/41853d3b18-6a61b1ee312a51df7813286a_portfolio-small-001-622a870a3274.avif",
-      "viewHref2": "https://intellectualerasolutions.com/easydns-breach-aws-keys-email-passwords/",
-      "june262026": "December 1, 2026",
-      "uiUxTrendsForModernExperiences": "What happened in the easyDNS breach",
-      "blogMedium7Image": "https://res.cloudinary.com/dj4rfocct/image/upload/v1792581782/wazemtech/veyra/5b0676e6c6-6a4e1a3503f3dd8a86b55c5a_blog-medium-7-212c94177f41.avif",
-      "viewHref3": "https://intellectualerasolutions.com/weight2shell-ai-backdoor-identical-weights/",
-      "july82026": "December 1, 2026",
-      "designingExperiencesForLastingGrowth": "Weight2Shell and risks in AI models",
-      "blogMedium06Image": "https://res.cloudinary.com/dj4rfocct/image/upload/v1792581782/wazemtech/veyra/a58175f3e3-6a5df6e004667f6a18fda947_blog-medium-06-9cb4432bc01e.avif",
-      "viewHref4": "https://intellectualerasolutions.com/blog/",
-      "july72026": "IES blog",
-      "designingBrandsForDigitalSuccess": "Browse all articles"
+      "description": "Practical topics in web development, performance, ecommerce and accessibility.",
+      "articles": [
+        {
+          "title": "How to Build a Responsive Website",
+          "date": "December 1, 2026",
+          "image": "/images/blog/responsive-website.webp"
+        },
+        {
+          "title": "How to Speed Up a Slow Website",
+          "date": "December 1, 2026",
+          "image": "/images/blog/website-performance.webp"
+        },
+        {
+          "title": "What to Check Before Launching a WooCommerce Store",
+          "date": "December 1, 2026",
+          "image": "/images/blog/woocommerce-store.webp"
+        },
+        {
+          "title": "A Web Accessibility Checklist for Developers",
+          "date": "December 1, 2026",
+          "image": "/images/blog/web-accessibility.webp"
+        }
+      ]
     },
     "footer": {
       "creativeDigitalAgency": "Intellectual Era Solutions",
