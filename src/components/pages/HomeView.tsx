@@ -1,5 +1,5 @@
 "use client";
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { usePageAnimation } from "@/hooks/usePageAnimation";
 import { homeAnimation } from "@/hooks/pages/homeAnimation";
 import { mountBrisifyInteractions } from "@/hooks/brisify/interactions";
@@ -19,7 +19,10 @@ import HomeSection7 from "@/components/sections/HomeSection7";
 import Footer from "@/components/layout/Footer";
 export default function HomeView() {
   const rootRef = useRef<HTMLDivElement>(null);
-  usePageAnimation(rootRef, homeAnimation, mountBrisifyInteractions);
+  usePageAnimation(rootRef, homeAnimation);
+  useLayoutEffect(() => {
+    if (rootRef.current) return mountBrisifyInteractions(rootRef.current);
+  }, []);
   return (
     <div ref={rootRef} className="brisify-site">
       <Navbar />
@@ -38,9 +41,9 @@ export default function HomeView() {
             <HomeSection6 />
           </div>
         </div>
-        <main className="rt-section-bottom-md rt-section-top-md">
+        <section id="blog" className="rt-section-bottom-md rt-section-top-md">
           <HomeSection7 />
-        </main>
+        </section>
       </main>
       <Footer />
     </div>
