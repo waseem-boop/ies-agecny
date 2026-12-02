@@ -1,0 +1,14 @@
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/logo/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
+
+[[headers]]
+  for = "/16.webm"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
